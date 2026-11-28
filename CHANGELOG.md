@@ -4,6 +4,14 @@ All notable changes to Agents.KT are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Security — Kotlin Gradle plugin 2.4.0 → 2.4.21
+
+`kotlin-gradle-plugin` 2.4.0 was open for **moderate** unsafe deserialization of
+Gradle build-cache metadata (`GHSA-r937-wjx7-w2jp` / CVE-2026-53914). The first
+fix shipped as `2.4.20-Beta1`; **2.4.21** is the current 2.4.x stable that
+contains it. Plugin + `kotlin-reflect` bump together. Lockfiles and
+`verification-metadata.xml` regenerated.
+
 ### Security — Jackson 2.21.7 / 3.1.7, Guava 33.7.2, OpenTelemetry 1.67.0
 
 Dependabot opened a new high-severity batch against Jackson 2.21.6 / 3.1.6,
@@ -27,9 +35,6 @@ or API change. Lockfiles and `verification-metadata.xml` regenerated.
   `SimpleSpanProcessor`; 1.67 no longer produces a valid span context
   from an SDK tracer provider with no processor.
 
-`kotlin-gradle-plugin` (`GHSA-r937-wjx7-w2jp`) remains: first patched
-version is still `2.4.20-Beta1`.
-
 ### Security — BouncyCastle 1.84 → 1.85, jackson-databind 2.21.5 → 2.21.6 and 3.1.4 → 3.1.6
 
 Dependabot opened 10 remaining advisories against the versions this tree still
@@ -51,9 +56,6 @@ pinned. Patch bumps only; no source or API change. Lockfiles and
   Same three GHSAs as the 2.x bump, plus `@JsonView` bypass on unwrapped
   containers (`GHSA-5gvw-p9qm-jgwh`) and the incomplete InetAddress SSRF fix
   (`GHSA-vvgp-rfg2-7rr6`).
-
-The remaining Dependabot alert is `kotlin-gradle-plugin` (`GHSA-r937-wjx7-w2jp`);
-the first patched version is `2.4.20-Beta1`, which this tree does not take.
 
 ### Tests
 
