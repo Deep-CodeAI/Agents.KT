@@ -26,14 +26,14 @@ configurations.all {
 
 dependencies {
     api(project(":agents-kt-observability"))
-    // #2387 — 1.62.0 patches CVE in W3C Baggage propagation (unbounded
-    // memory + CPU on oversized headers). Per-propagator caps at 8,192
-    // bytes / 64 entries. Affects 1.51.0..1.61.0; no API changes touch us.
-    api("io.opentelemetry:opentelemetry-api:1.63.0")
+    // #2387 — 1.62.0 patched W3C Baggage (unbounded memory + CPU on
+    // oversized headers). 1.67.0 patches quadratic W3C tracestate
+    // parsing (GHSA-ccrj-gw8r-854m). No API changes touch us.
+    api("io.opentelemetry:opentelemetry-api:1.67.0")
 
     testImplementation(kotlin("test"))
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
-    testImplementation("io.opentelemetry:opentelemetry-sdk-trace:1.63.0")
+    testImplementation("io.opentelemetry:opentelemetry-sdk-trace:1.67.0")
 }
 
 kotlin {

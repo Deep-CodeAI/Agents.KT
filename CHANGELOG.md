@@ -4,6 +4,32 @@ All notable changes to Agents.KT are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Security — Jackson 2.21.7 / 3.1.7, Guava 33.7.2, OpenTelemetry 1.67.0
+
+Dependabot opened a new high-severity batch against Jackson 2.21.6 / 3.1.6,
+Guava 33.5.0-android, and OpenTelemetry 1.63.0. Patch bumps only; no source
+or API change. Lockfiles and `verification-metadata.xml` regenerated.
+
+- **`com.fasterxml.jackson` 2.21.6 → 2.21.7** in `agents-kt-rag-langchain4j`
+  (`jackson-databind` + `jackson-core`). Clears unknown raw type-id retention
+  (`GHSA-wv8q-qhhj-9h54`), quadratic forward-reference completion
+  (`GHSA-cxp5-3px4-pw24`), NumberInput ReDoS (`GHSA-p6pp-m3f8-5c89`), and
+  unbounded invalid-token `StringBuilder` growth (`GHSA-7hhh-6rmp-j9qf`).
+- **`tools.jackson` 3.1.6 → 3.1.7** in `agents-kt-rag-spring-ai` (same four
+  GHSAs on the Jackson 3 line pulled by `spring-ai-vector-store`).
+- **`com.google.guava:guava` 33.5.0-android → 33.7.2-android** in
+  `agents-kt-dir` (transitive via protobuf/grpc). Caps CompactHashMap /
+  CompactHashSet / MapMakerInternalMap deserialization allocation
+  (`GHSA-xxph-c9ww-hj94`).
+- **`io.opentelemetry:opentelemetry-api` 1.63.0 → 1.67.0** in
+  `agents-kt-otel`. Clears quadratic W3C `tracestate` parsing
+  (`GHSA-ccrj-gw8r-854m`). The propagation test now attaches a
+  `SimpleSpanProcessor`; 1.67 no longer produces a valid span context
+  from an SDK tracer provider with no processor.
+
+`kotlin-gradle-plugin` (`GHSA-r937-wjx7-w2jp`) remains: first patched
+version is still `2.4.20-Beta1`.
+
 ### Security — BouncyCastle 1.84 → 1.85, jackson-databind 2.21.5 → 2.21.6 and 3.1.4 → 3.1.6
 
 Dependabot opened 10 remaining advisories against the versions this tree still

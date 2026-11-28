@@ -3,7 +3,11 @@ package agents_engine.otel
 import agents_engine.core.TraceContextPropagation
 import io.opentelemetry.api.trace.propagation.W3CTraceContextPropagator
 import io.opentelemetry.context.Context
+import io.opentelemetry.sdk.common.CompletableResultCode
 import io.opentelemetry.sdk.trace.SdkTracerProvider
+import io.opentelemetry.sdk.trace.data.SpanData
+import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor
+import io.opentelemetry.sdk.trace.export.SpanExporter
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -19,7 +23,10 @@ class OtelTracePropagationTest {
 
     @Test
     fun `inject emits traceparent for the current span and extract restores it`() {
-        val tracer = SdkTracerProvider.builder().build().get("test")
+        val tracer = SdkTracerProvider.builder()
+            .addSpanProcessor(SimpleSpanProcessor.create(NoopSpanExporter))
+            .build()
+            .get("test")
         OtelTracePropagation.install(W3CTraceContextPropagator.getInstance())
 
         val span = tracer.spanBuilder("outer").startSpan()
@@ -34,5 +41,12 @@ class OtelTracePropagationTest {
             val current = io.opentelemetry.api.trace.Span.fromContext(Context.current())
             assertEquals(span.spanContext.traceId, current.spanContext.traceId)
         }
+    }
+
+    private object NoopSpanExporter : SpanExporter {
+        override fun export(spans: Collection<SpanData>): CompletableResultCode =
+            CompletableResultCode.ofSuccess()
+        override fun flush(): CompletableResultCode = CompletableResultCode.ofSuccess()
+        override fun shutdown(): CompletableResultCode = CompletableResultCode.ofSuccess()
     }
 }

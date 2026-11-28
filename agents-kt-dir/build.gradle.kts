@@ -23,6 +23,11 @@ configurations.all {
             "org.bouncycastle:bcpg-jdk18on:1.85",
             "org.bouncycastle:bcpkix-jdk18on:1.85",
             "org.bouncycastle:bcutil-jdk18on:1.85",
+            // Security bump — protobuf/grpc pull guava 33.5.0-android.
+            // 33.7.2 caps CompactHashMap/Set and MapMakerInternalMap
+            // deserialization allocation (GHSA-xxph-c9ww-hj94). Keep the
+            // -android classifier protobuf already resolved.
+            "com.google.guava:guava:33.7.2-android",
         )
     }
 }

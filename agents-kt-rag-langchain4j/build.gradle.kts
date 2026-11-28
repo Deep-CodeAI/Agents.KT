@@ -20,14 +20,13 @@ configurations.all {
             "org.bouncycastle:bcpg-jdk18on:1.85",
             "org.bouncycastle:bcpkix-jdk18on:1.85",
             "org.bouncycastle:bcutil-jdk18on:1.85",
-            // Security bump — langchain4j-core pulls jackson-databind 2.21.x.
-            // Force it (and jackson-core) to 2.21.6, which clears the remaining
-            // 2.21.x advisories: Duration XMLGregorianCalendar parse DoS
-            // (GHSA-q4xh-88c3-wmh7), Path FileSystemProvider scheme allowlist
-            // (GHSA-wjgm-6hv5-3cvf), and incomplete PTV denylist for Comparable
-            // (GHSA-gx83-3vf8-gh7j). 2.21.5 already covered the earlier seven.
-            "com.fasterxml.jackson.core:jackson-databind:2.21.6",
-            "com.fasterxml.jackson.core:jackson-core:2.21.6",
+            // Security bump — langchain4j-core pulls jackson 2.21.x. Force
+            // databind + core to 2.21.7: unknown raw type-id retention
+            // (GHSA-wv8q-qhhj-9h54), quadratic forward-reference completion
+            // (GHSA-cxp5-3px4-pw24), NumberInput ReDoS (GHSA-p6pp-m3f8-5c89),
+            // and unbounded invalid-token StringBuilder (GHSA-7hhh-6rmp-j9qf).
+            "com.fasterxml.jackson.core:jackson-databind:2.21.7",
+            "com.fasterxml.jackson.core:jackson-core:2.21.7",
         )
     }
 }
