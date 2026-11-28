@@ -4,6 +4,31 @@ All notable changes to Agents.KT are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Security — BouncyCastle 1.84 → 1.85, jackson-databind 2.21.5 → 2.21.6 and 3.1.4 → 3.1.6
+
+Dependabot opened 10 remaining advisories against the versions this tree still
+pinned. Patch bumps only; no source or API change. Lockfiles and
+`verification-metadata.xml` regenerated.
+
+- **BouncyCastle `bcprov-jdk18on` 1.84 → 1.85** (and the coupled `bcpg` /
+  `bcpkix` / `bcutil` artifacts). Clears **critical** rfc822Name/URI name-
+  constraints bypass (`GHSA-9pwp-9qqc-pr26`) and **high** ASN.1 nesting-depth
+  guard reset (`GHSA-qp49-qgx5-5m26`). Forced across every module that already
+  pinned 1.84; core still ships `bcprov` as a runtime dependency for x402.
+- **`com.fasterxml.jackson.core:jackson-databind` 2.21.5 → 2.21.6** in
+  `agents-kt-rag-langchain4j`. Clears **high** Duration/`XMLGregorianCalendar`
+  parse DoS (`GHSA-q4xh-88c3-wmh7`) plus **moderate** Path `FileSystemProvider`
+  scheme allowlist (`GHSA-wjgm-6hv5-3cvf`) and incomplete PTV denylist for
+  `Comparable` (`GHSA-gx83-3vf8-gh7j`).
+- **`tools.jackson.core:jackson-databind` 3.1.4 → 3.1.6** in
+  `agents-kt-rag-spring-ai` (Jackson 3, pulled by `spring-ai-vector-store`).
+  Same three GHSAs as the 2.x bump, plus `@JsonView` bypass on unwrapped
+  containers (`GHSA-5gvw-p9qm-jgwh`) and the incomplete InetAddress SSRF fix
+  (`GHSA-vvgp-rfg2-7rr6`).
+
+The remaining Dependabot alert is `kotlin-gradle-plugin` (`GHSA-r937-wjx7-w2jp`);
+the first patched version is `2.4.20-Beta1`, which this tree does not take.
+
 ### Tests
 
 - Added live xAI coverage for Grok chat, streaming, and image understanding, plus Grok Imagine image

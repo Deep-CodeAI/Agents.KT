@@ -16,10 +16,19 @@ dependencyLocking {
 configurations.all {
     resolutionStrategy {
         force(
-            "org.bouncycastle:bcprov-jdk18on:1.84",
-            "org.bouncycastle:bcpg-jdk18on:1.84",
-            "org.bouncycastle:bcpkix-jdk18on:1.84",
-            "org.bouncycastle:bcutil-jdk18on:1.84",
+            "org.bouncycastle:bcprov-jdk18on:1.85",
+            "org.bouncycastle:bcpg-jdk18on:1.85",
+            "org.bouncycastle:bcpkix-jdk18on:1.85",
+            "org.bouncycastle:bcutil-jdk18on:1.85",
+            // Security bump — spring-ai-vector-store pulls Jackson 3.x
+            // (tools.jackson). Force 3.1.6 so the remaining 3.1.4 advisories
+            // close: Duration XMLGregorianCalendar parse DoS (GHSA-q4xh-88c3-wmh7),
+            // Path FileSystemProvider scheme allowlist (GHSA-wjgm-6hv5-3cvf),
+            // incomplete PTV denylist for Comparable (GHSA-gx83-3vf8-gh7j),
+            // @JsonView bypass on unwrapped containers (GHSA-5gvw-p9qm-jgwh),
+            // and incomplete InetAddress SSRF fix (GHSA-vvgp-rfg2-7rr6).
+            "tools.jackson.core:jackson-databind:3.1.6",
+            "tools.jackson.core:jackson-core:3.1.6",
         )
     }
 }
