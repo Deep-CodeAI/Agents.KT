@@ -4,6 +4,11 @@ All notable changes to Agents.KT are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Tests
+
+- Added live xAI coverage for Grok chat, streaming, and image understanding, plus Grok Imagine image
+  generation and editing through the xAI REST endpoints.
+
 ### Security — jackson-databind bumped 2.21.3 → 2.21.5 (7 advisories)
 
 `jackson-databind` arrives transitively via `langchain4j-core` in `agents-kt-rag-langchain4j` (it is not a
