@@ -16,7 +16,7 @@ class OasfImportTest {
     private fun catalogAgent() = agent<String, String>("catalog") {
         skills {
             skill<String, String>("plan", "") {
-                oasf("agent_orchestration/multi_agent_planning") // -> 1003
+                oasf("ai_ml_engineering/agent_orchestration/multi_agent_planning") // -> 70904
                 implementedBy { "ok" }
             }
         }
@@ -35,21 +35,22 @@ class OasfImportTest {
         assertEquals("1.0.0", record.schemaVersion)
         assertEquals("2026-06-16T00:00:00Z", record.createdAt)
         val skill = record.skills.single()
-        assertEquals("agent_orchestration/multi_agent_planning", skill.name)
-        assertEquals(1003, skill.id)
+        assertEquals("ai_ml_engineering/agent_orchestration/multi_agent_planning", skill.name)
+        assertEquals(70904, skill.id)
     }
 
     @Test
     fun `import resolves name to id and id to name from the taxonomy`() {
+        val plan = "ai_ml_engineering/agent_orchestration/multi_agent_planning"
         val byName = fromOasfRecord(
-            """{"name":"a","schema_version":"1.0.0","skills":[{"name":"agent_orchestration/multi_agent_planning"}]}""",
+            """{"name":"a","schema_version":"1.0.0","skills":[{"name":"$plan"}]}""",
         )
-        assertEquals(1003, byName.skills.single().id)
+        assertEquals(70904, byName.skills.single().id)
 
         val byId = fromOasfRecord(
-            """{"name":"a","schema_version":"1.0.0","skills":[{"id":1003}]}""",
+            """{"name":"a","schema_version":"1.0.0","skills":[{"id":70904}]}""",
         )
-        assertEquals("agent_orchestration/multi_agent_planning", byId.skills.single().name)
+        assertEquals("ai_ml_engineering/agent_orchestration/multi_agent_planning", byId.skills.single().name)
     }
 
     @Test
@@ -76,7 +77,7 @@ class OasfImportTest {
 
     @Test
     fun `a skill whose id contradicts its name is rejected`() {
-        val skill = """{"name":"agent_orchestration/multi_agent_planning","id":9999}"""
+        val skill = """{"name":"ai_ml_engineering/agent_orchestration/multi_agent_planning","id":9999}"""
         val e = assertFailsWith<OasfValidationException> {
             fromOasfRecord("""{"name":"a","schema_version":"1.0.0","skills":[$skill]}""")
         }

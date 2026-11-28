@@ -193,7 +193,7 @@ class Skill<IN, OUT>(
 
     /**
      * #4518 (PRD §12.6) — opt-in OASF taxonomy classification. [path] is the slash-delimited
-     * OASF skill path (e.g. `"agent_orchestration/multi_agent_planning"`); `toOasfRecord()`
+     * OASF skill path (e.g. `"ai_ml_engineering/agent_orchestration/multi_agent_planning"`); `toOasfRecord()`
      * resolves it to the taxonomy uid via [agents_engine.agntcy.OasfTaxonomy]. Skills without
      * an `.oasf(...)` are free-form and are omitted from the OASF record's `skills[]` (OASF
      * skills are taxonomy entries, not free text) — with a validation warning.

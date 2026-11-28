@@ -18,7 +18,10 @@ object OasfTaxonomy {
     private val skills: Map<String, Int> = loadTsv("/oasf/skills-1.0.0.tsv")
     private val domains: Map<String, Int> = loadTsv("/oasf/domains-1.0.0.tsv")
 
-    /** Resolve an OASF skill path (e.g. `"agent_orchestration/multi_agent_planning"`) to its uid, or null. */
+    /**
+     * Resolve an OASF skill path such as
+     * `"ai_ml_engineering/agent_orchestration/multi_agent_planning"` to its uid, or null.
+     */
     fun skillUid(path: String): Int? = skills[path.trim().trim('/')]
 
     /** Resolve an OASF domain path to its uid, or null. */

@@ -18,11 +18,11 @@ class OasfRecordTest {
     private fun catalogAgent() = agent<String, String>("catalog") {
         skills {
             skill<String, String>("plan", "Decomposes a goal into agent tasks") {
-                oasf("agent_orchestration/multi_agent_planning") // -> 1003
+                oasf("ai_ml_engineering/agent_orchestration/multi_agent_planning") // -> 70904
                 implementedBy { "ok" }
             }
             skill<String, String>("retrieve", "Finds similar sentences") {
-                oasf("natural_language_processing/information_retrieval_synthesis/sentence_similarity") // -> 10304
+                oasf("ai_ml_engineering/embeddings_vector_search/semantic_similarity") // -> 70703
                 implementedBy { "ok" }
             }
         }
@@ -30,14 +30,14 @@ class OasfRecordTest {
 
     @Test
     fun `vendored taxonomy maps known OASF paths to their uids`() {
-        assertEquals(1003, OasfTaxonomy.skillUid("agent_orchestration/multi_agent_planning"))
+        assertEquals(70904, OasfTaxonomy.skillUid("ai_ml_engineering/agent_orchestration/multi_agent_planning"))
         assertEquals(
-            10304,
-            OasfTaxonomy.skillUid("natural_language_processing/information_retrieval_synthesis/sentence_similarity"),
+            70703,
+            OasfTaxonomy.skillUid("ai_ml_engineering/embeddings_vector_search/semantic_similarity"),
         )
-        assertEquals(50202, OasfTaxonomy.skillUid("analytical_skills/coding_skills/code_to_docstrings"))
-        assertEquals(1001, OasfTaxonomy.skillUid("agent_orchestration/task_decomposition"))
-        assertEquals(10702, OasfTaxonomy.skillUid("natural_language_processing/analytical_reasoning/problem_solving"))
+        assertEquals(60801, OasfTaxonomy.skillUid("software_engineering/code_documentation/inline_code_documentation"))
+        assertEquals(70902, OasfTaxonomy.skillUid("ai_ml_engineering/agent_orchestration/task_decomposition"))
+        assertEquals(150102, OasfTaxonomy.skillUid("reasoning_planning/logical_reasoning/problem_solving"))
         assertNull(OasfTaxonomy.skillUid("not/a/real/skill"))
         // slice 2 — domains tree is now vendored too
         assertEquals(1003, OasfTaxonomy.domainUid("legal/regulatory_compliance"))
@@ -65,10 +65,10 @@ class OasfRecordTest {
         val skills = root["skills"] as List<Map<String, Any?>>
         // sorted by skill name -> "plan" before "retrieve"
         val byPath = skills.associate { it["name"] to (it["id"] as Number).toInt() }
-        assertEquals(1003, byPath["agent_orchestration/multi_agent_planning"])
+        assertEquals(70904, byPath["ai_ml_engineering/agent_orchestration/multi_agent_planning"])
         assertEquals(
-            10304,
-            byPath["natural_language_processing/information_retrieval_synthesis/sentence_similarity"],
+            70703,
+            byPath["ai_ml_engineering/embeddings_vector_search/semantic_similarity"],
         )
 
         @Suppress("UNCHECKED_CAST")
@@ -86,7 +86,7 @@ class OasfRecordTest {
         val a = agent<String, String>("partial") {
             skills {
                 skill<String, String>("tagged", "") {
-                    oasf("agent_orchestration/multi_agent_planning")
+                    oasf("ai_ml_engineering/agent_orchestration/multi_agent_planning")
                     implementedBy { "x" }
                 }
                 skill<String, String>("untagged", "") { implementedBy { "x" } }
@@ -97,7 +97,7 @@ class OasfRecordTest {
         @Suppress("UNCHECKED_CAST")
         val skills = root["skills"] as List<Map<String, Any?>>
         assertEquals(1, skills.size, "only the .oasf-annotated skill is a taxonomy entry")
-        assertEquals("agent_orchestration/multi_agent_planning", skills.single()["name"])
+        assertEquals("ai_ml_engineering/agent_orchestration/multi_agent_planning", skills.single()["name"])
     }
 
     @Test

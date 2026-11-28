@@ -4,6 +4,14 @@ All notable changes to Agents.KT are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Fixed — OASF skills/domains taxonomy refreshed from hosted schema
+
+`OasfTaxonomyCrossCheckTest` failed because `schema.oasf.outshift.com` reorganized
+the 1.0.0 skills tree (`agent_orchestration/...` is now under
+`ai_ml_engineering/agent_orchestration/...`). Vendored TSVs regenerated from the
+hosted schema; hermetic OASF tests and the README example path follow the new
+names.
+
 ### Security — Kotlin Gradle plugin 2.4.0 → 2.4.21
 
 `kotlin-gradle-plugin` 2.4.0 was open for **moderate** unsafe deserialization of

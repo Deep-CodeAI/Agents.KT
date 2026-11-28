@@ -20,7 +20,7 @@ val record: String = agent.toOasfRecord(
 
 ## Skills are taxonomy entries, not free text
 
-Only skills annotated with `.oasf("agent_orchestration/multi_agent_planning")` (the `Skill.oasf(path)`
+Only skills annotated with `.oasf("ai_ml_engineering/agent_orchestration/multi_agent_planning")` (the `Skill.oasf(path)`
 mutator, `core/Skill.kt`) become OASF `skills[]`. Each path resolves to its uid via `OasfTaxonomy`.
 Un-annotated skills — and annotated paths absent from the vendored taxonomy — are **omitted** with a
 `java.util.logging` warning (they remain in `agent.json`, which carries free-form skills). This is why
