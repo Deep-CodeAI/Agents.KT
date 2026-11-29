@@ -11,6 +11,7 @@
 0.8.0   Interoperable, multimodal agents (+ grants)  — shipped (A2A v1, multimodal, RAG, composition, Gemini, capability grants)
 0.8.1   The agentic web: discover, serve, get paid   — shipped (AGNTCY, AG-UI, NLWeb, x402 seller + experimental buyer)
 0.8.2   Standards & trust hardening                  — shipped (x402 buyer: mandatory guardrails + session limits + signer seam + CAIP-2 ids; release-truth metadata)
+0.8.4   Supply-chain security + OASF taxonomy        — shipped (Jackson / Guava / OTel / BC / Kotlin 2.4.21; hosted OASF skills/domains refresh)
 0.9.0   Layer-2 sandbox backends                     — next (Docker/proxy/read-confinement)
 ```
 

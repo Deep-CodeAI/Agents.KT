@@ -16,7 +16,7 @@ plugins {
 }
 
 group = "ai.deep-code"
-version = "0.8.4-SNAPSHOT"
+version = "0.8.4"
 
 repositories {
     mavenCentral()

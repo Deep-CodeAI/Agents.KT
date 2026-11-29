@@ -4,6 +4,10 @@ All notable changes to Agents.KT are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [0.8.4] - 2026-11-29
+
+_Supply-chain security, OASF taxonomy refresh, live xAI coverage._
+
 ### Fixed — OASF skills/domains taxonomy refreshed from hosted schema
 
 `OasfTaxonomyCrossCheckTest` failed because `schema.oasf.outshift.com` reorganized
