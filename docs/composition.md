@@ -221,6 +221,12 @@ a * forum // ❌ same instance, different structure — also caught
 
 ---
 
+## Room (planned)
+
+A budgeted shift whose principal is one station or a Heavy forum of mains. Stations on the roster do the work. Convening a nested forum, vote, or handoff is a **grant**, not a free-for-all. Sketch: [docs/room.md](room.md). `forum { }` today remains the shipped council.
+
+---
+
 ## Type Algebra
 
 ```

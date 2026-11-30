@@ -4,6 +4,10 @@ All notable changes to Agents.KT are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Docs
+
+- [docs/room.md](docs/room.md) — planned room / Heavy principal / convene-rights sketch for typed choreography.
+
 ## [0.8.4] - 2026-11-29
 
 _Supply-chain security, OASF taxonomy refresh, live xAI coverage._

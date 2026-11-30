@@ -24,6 +24,7 @@ A line is composition:
 | Sequence | `a then b` | Software: parse, then generate, then review. Embodied: perceive, then plan, then act. |
 | Same input, concurrent stations | `a / b` | Two reviewers, or two sensors, on one workpiece. |
 | Council | `forum { }` | Several stations, one captain, one verdict. |
+| Room (planned) | `room { }` | Budgeted shift; principal is one station or a Heavy forum; stations convene nested forums/votes only with a grant. [docs/room.md](room.md). |
 | Repeat until done | `.loop { }` | Refine a patch, or replan while the goal is open. The loop has an exit. |
 | Route on type | `.branch { }` | Send a sealed result to the station that owns that case, including a stop. |
 | Hand off | `triage handoff { }` | Pass the typed input to a specialist. The specialist does not receive the source history. |
