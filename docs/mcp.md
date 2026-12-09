@@ -47,6 +47,28 @@ val result = toolShape.call(mapOf("input" to "go"))
 
 Use `toolSkills()` when the MCP capability is itself a primary agent skill. Use `tools()` when you need a provider-neutral `Tool<*, *>` boundary object for grants, manifests, policy, or audit code. Both call the same MCP `tools/call` endpoint.
 
+### Worked example — Floo (remote MCP server)
+
+[Floo](https://getfloo.com/docs/guides/mcp) is a platform that runs agents' web apps in production: hosting, Postgres, sign-in for people and agents, scheduled jobs, file storage, secrets, and logs. Its MCP server is remote (Streamable HTTP) at `https://api.getfloo.com/mcp` and takes an OAuth token or a Floo API key as a bearer token. Set the key in the `FLOO_KEY` environment variable and declare the server the same way as the GitHub example above:
+
+```kotlin
+val deployer = agent<String, String>("deployer") {
+    mcp {
+        server("floo") {
+            url = "https://api.getfloo.com/mcp"
+            auth = McpAuth.Bearer(System.getenv("FLOO_KEY"))
+        }
+    }
+    skills {
+        skill<String, String>("deploy", "Deploy and manage apps on Floo") {
+            tools("floo.list_orgs", "floo.list_apps", "floo.create_app", "floo.plan_deploy", "floo.get_logs", "floo.set_env_var")
+        }
+    }
+}
+```
+
+The discovered tools register with the `floo.` prefix, so the agent can create and deploy apps, read logs, and set environment variables on Floo without leaving the typed tool allowlist.
+
 ### Exposing an agent as an MCP server — `McpServer.from(agent)`
 
 ```kotlin
